@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patrimônio Cultural, Economia e Sustentabilidade — Painel de Dados</title>
+  <meta name="description" content="Dashboard interativo da pesquisa Patrimônio Cultural, Economia e Sustentabilidade — IPHAN / OBEC Bahia">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ HEADER ═══ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-logos">
+      <span class="logo-tag">IPHAN</span>
+      <span class="logo-sep">×</span>
+      <span class="logo-tag">OBEC Bahia</span>
+      <span class="logo-sep">×</span>
+      <span class="logo-tag">UFRB</span>
+      <span class="logo-sep">×</span>
+      <span class="logo-tag">UFBA</span>
+    </div>
+    <h1>Patrimônio Cultural,<br>Economia e Sustentabilidade</h1>
+    <p class="hero-sub">Relatório da 2ª Etapa — Panorama Geral dos Resultados &middot; Março 2026</p>
+    <p class="hero-desc">Pesquisa de campo com <strong>182 respondentes</strong> vinculados a <strong>6 bens culturais</strong> reconhecidos como patrimônio no Brasil.</p>
+    <div class="hero-badges">
+      <span class="badge" data-color="cirio">Círio de Nazaré <small>PA</small></span>
+      <span class="badge" data-color="bumba">Bumba meu Boi <small>MA</small></span>
+      <span class="badge" data-color="samba">Samba de Roda <small>BA</small></span>
+      <span class="badge" data-color="chsa">C.H. Salvador <small>BA</small></span>
+      <span class="badge" data-color="chsl">C.H. São Luís <small>MA</small></span>
+      <span class="badge" data-color="psf">Praça São Francisco <small>SE</small></span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════ QUICK STATS ═══ -->
+<section class="stats-strip">
+  <div class="stat-card">
+    <div class="stat-num">182</div>
+    <div class="stat-label">Respondentes</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">6</div>
+    <div class="stat-label">Bens Culturais</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">4</div>
+    <div class="stat-label">Estados</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">88,1%</div>
+    <div class="stat-label">Geram renda com o bem</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">77,6%</div>
+    <div class="stat-label">Se reconhecem lideranças</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ NAVIGATION TABS ═══ -->
+<nav class="nav-tabs" id="navTabs">
+  <button class="tab active" data-section="perfil">Perfil</button>
+  <button class="tab" data-section="trabalho">Trabalho e Renda</button>
+  <button class="tab" data-section="produtiva">Org. Produtiva</button>
+  <button class="tab" data-section="fomento">Fomento e Parcerias</button>
+  <button class="tab" data-section="riscos">Riscos e Ameaças</button>
+  <button class="tab" data-section="comparar">Comparar</button>
+</nav>
+
+<!-- ═══════════════════════════════ SECTION: PERFIL ═══ -->
+<section class="dashboard-section" id="sec-perfil">
+  <h2 class="sec-title">1.1 — Perfil do(a) Respondente</h2>
+  <p class="sec-desc">N=182 pessoas entrevistadas com atuação vinculada a seis bens culturais patrimonializados. A seleção observou critérios de relevância e diversidade.</p>
+
+  <div class="grid-2">
+    <div class="card tall">
+      <h3>Perfil de Agentes Vinculados</h3>
+      <canvas id="chartPerfil"></canvas>
+    </div>
+    <div class="card">
+      <h3>Faixa Etária</h3>
+      <canvas id="chartIdade"></canvas>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card tall">
+      <h3>Gênero</h3>
+      <canvas id="chartGenero"></canvas>
+    </div>
+    <div class="card tall">
+      <h3>Cor / Raça</h3>
+      <canvas id="chartRaca"></canvas>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Tempo de Atuação com o Bem Cultural</h3>
+      <canvas id="chartTempo"></canvas>
+    </div>
+    <div class="card">
+      <h3>Faixa de Renda Mensal (N=143)</h3>
+      <canvas id="chartRenda"></canvas>
+    </div>
+  </div>
+
+  <div class="card full tall">
+    <h3>Quando se sentem mais recompensados(as) — N=143 (múltipla escolha)</h3>
+    <canvas id="chartRecompensa"></canvas>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SECTION: TRABALHO ═══ -->
+<section class="dashboard-section hidden" id="sec-trabalho">
+  <h2 class="sec-title">1.2 — Trabalho e Renda com o Bem Cultural</h2>
+  <p class="sec-desc">Examina como o bem cultural estrutura formas de trabalho e geração de renda.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>O trabalho gera renda? (N=143)</h3>
+      <canvas id="chartGeraRenda"></canvas>
+    </div>
+    <div class="card">
+      <h3>Proporção da renda vinda do bem cultural (N=126)</h3>
+      <canvas id="chartPropRenda"></canvas>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card highlight-card">
+      <div class="highlight-num">87,2%</div>
+      <div class="highlight-txt">exercem outras ocupações para complementar a renda</div>
+    </div>
+    <div class="card highlight-card">
+      <div class="highlight-num">84,2%</div>
+      <div class="highlight-txt">trabalhariam apenas com o bem se fosse economicamente viável</div>
+    </div>
+    <div class="card highlight-card">
+      <div class="highlight-num">95,8%</div>
+      <div class="highlight-txt">avaliam que dedicação exclusiva fortaleceria a salvaguarda</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Horas Semanais Dedicadas (N=97)</h3>
+      <canvas id="chartHoras"></canvas>
+    </div>
+    <div class="card">
+      <h3>Tipo de Vínculo de Trabalho (N=119)</h3>
+      <canvas id="chartVinculo"></canvas>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Contribuição para Previdência (N=143)</h3>
+      <canvas id="chartPrevidencia"></canvas>
+    </div>
+    <div class="card">
+      <h3>Formas de Organização do Trabalho (N=126)</h3>
+      <canvas id="chartOrganizacao"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SECTION: PRODUTIVA ═══ -->
+<section class="dashboard-section hidden" id="sec-produtiva">
+  <h2 class="sec-title">1.3 — Organização Produtiva</h2>
+  <p class="sec-desc">Analisa condições de produção, circulação e sustentação econômica via Sistemas de Geração de Valor (UNESCO, 2025).</p>
+
+  <div class="card full extra-tall">
+    <h3>Produtos e Serviços Comercializados (N=143) — Gráfico 1</h3>
+    <canvas id="chartProdutos"></canvas>
+  </div>
+
+  <div class="card full">
+    <h3>Atividades por Sistema de Geração de Valor (UNESCO, 2025) — Quadro 1</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sistema</th>
+            <th>Atividade</th>
+            <th>N</th>
+            <th>%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="sys-row sys-criacao"><td rowspan="9">Criação e Produção</td><td>Artesanato tradicional</td><td>53</td><td>37,1%</td></tr>
+          <tr class="sys-row sys-criacao"><td>Instrumentos musicais ou rituais</td><td>23</td><td>16,1%</td></tr>
+          <tr class="sys-row sys-criacao"><td>Roupas, adereços, figurinos</td><td>47</td><td>32,9%</td></tr>
+          <tr class="sys-row sys-criacao"><td>Peças de design e/ou decoração</td><td>41</td><td>28,7%</td></tr>
+          <tr class="sys-row sys-criacao"><td>Publicações, gravações ou mídias digitais</td><td>51</td><td>35,7%</td></tr>
+          <tr class="sys-row sys-criacao"><td>Consultorias e gestão cultural</td><td>20</td><td>14,0%</td></tr>
+          <tr class="sys-row sys-criacao"><td>Serviços técnicos de conservação</td><td>6</td><td>4,2%</td></tr>
+          <tr class="sys-row sys-criacao"><td>Outros serviços técnicos</td><td>5</td><td>3,5%</td></tr>
+          <tr class="sys-row sys-criacao"><td>Outros</td><td>14</td><td>9,8%</td></tr>
+          <tr class="sys-row sys-dissem"><td rowspan="6">Disseminação e Consumo</td><td>Cachê de apresentações culturais</td><td>76</td><td>53,1%</td></tr>
+          <tr class="sys-row sys-dissem"><td>Produção de eventos ou festivais</td><td>59</td><td>41,3%</td></tr>
+          <tr class="sys-row sys-dissem"><td>Venda de ingressos ou entradas</td><td>21</td><td>14,7%</td></tr>
+          <tr class="sys-row sys-dissem"><td>Serviços turísticos</td><td>28</td><td>19,6%</td></tr>
+          <tr class="sys-row sys-dissem"><td>Mediação Cultural (guia)</td><td>17</td><td>11,9%</td></tr>
+          <tr class="sys-row sys-dissem"><td>Alimentação, bebidas ou produtos típicos</td><td>50</td><td>35,0%</td></tr>
+          <tr class="sys-row sys-preserv"><td>Preservação e Transmissão</td><td>Aulas, oficinas, cursos</td><td>63</td><td>44,1%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card full">
+    <h3>Peso dos Gastos no Orçamento (N=143) — Gráfico 3</h3>
+    <canvas id="chartGastos"></canvas>
+  </div>
+
+  <div class="card full tall">
+    <h3>Canais de Comercialização vs Divulgação (N=143) — Gráfico 4</h3>
+    <canvas id="chartCanais"></canvas>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Resultado Econômico (N=143) — Infográfico 5</h3>
+      <canvas id="chartResultado"></canvas>
+    </div>
+    <div class="card">
+      <h3>Gerou prejuízos ou dívidas? (N=143)</h3>
+      <canvas id="chartPrejuizo"></canvas>
+    </div>
+  </div>
+
+  <div class="card full extra-tall">
+    <h3>Principais Desafios na Comercialização (N=182) — Gráfico 5</h3>
+    <canvas id="chartDesafios"></canvas>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SECTION: FOMENTO ═══ -->
+<section class="dashboard-section hidden" id="sec-fomento">
+  <h2 class="sec-title">1.4 — Fomento, Apoios e Parcerias</h2>
+  <p class="sec-desc">Contribuição do fomento e parcerias como dimensões complementares da sustentabilidade dos bens culturais.</p>
+
+  <div class="card full">
+    <h3>Fontes de Recursos para Manter Atividades (N=182) — Gráfico 6</h3>
+    <canvas id="chartFontes"></canvas>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Submeteu proposta a editais públicos? (N=143)</h3>
+      <canvas id="chartEditais"></canvas>
+    </div>
+    <div class="card">
+      <h3>Direitos autorais (N=143)</h3>
+      <canvas id="chartDireitos"></canvas>
+    </div>
+  </div>
+
+  <div class="card full">
+    <h3>Frequência de Acesso a Fomento Público (N=143) — Infográfico 7</h3>
+    <canvas id="chartFreqFomento"></canvas>
+  </div>
+
+  <div class="card full">
+    <h3>Origem dos Recursos de Fomento Público (N=143)</h3>
+    <canvas id="chartOrigemFomento"></canvas>
+  </div>
+
+  <div class="card full">
+    <h3>Tipos de Apoio Mais Importantes para Fortalecer Atividades (N=182) — Gráfico 7</h3>
+    <canvas id="chartApoio"></canvas>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SECTION: RISCOS ═══ -->
+<section class="dashboard-section hidden" id="sec-riscos">
+  <h2 class="sec-title">Riscos e Ameaças à Continuidade</h2>
+  <p class="sec-desc">Percepção sobre riscos e ameaças para a continuidade das atividades culturais (N=182) — Gráfico 8.</p>
+
+  <div class="card full">
+    <h3>Principais Riscos ou Ameaças (N=182)</h3>
+    <canvas id="chartRiscos"></canvas>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SECTION: COMPARAR ═══ -->
+<section class="dashboard-section hidden" id="sec-comparar">
+  <h2 class="sec-title">Comparação entre Bens Culturais</h2>
+  <p class="sec-desc">Selecione dois indicadores para comparar visualmente os resultados. Use os seletores abaixo.</p>
+
+  <div class="compare-controls">
+    <div class="compare-group">
+      <label for="compareA">Gráfico A</label>
+      <select id="compareA">
+        <option value="perfil">Perfil de Agentes</option>
+        <option value="idade">Faixa Etária</option>
+        <option value="genero">Gênero</option>
+        <option value="raca">Cor / Raça</option>
+        <option value="renda">Faixa de Renda</option>
+        <option value="horas">Horas Semanais</option>
+        <option value="resultado">Resultado Econômico</option>
+      </select>
+    </div>
+    <div class="compare-group">
+      <label for="compareB">Gráfico B</label>
+      <select id="compareB">
+        <option value="idade">Faixa Etária</option>
+        <option value="perfil">Perfil de Agentes</option>
+        <option value="genero">Gênero</option>
+        <option value="raca">Cor / Raça</option>
+        <option value="renda" selected>Faixa de Renda</option>
+        <option value="horas">Horas Semanais</option>
+        <option value="resultado">Resultado Econômico</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3 id="compareATitle">—</h3>
+      <canvas id="chartCompareA"></canvas>
+    </div>
+    <div class="card">
+      <h3 id="compareBTitle">—</h3>
+      <canvas id="chartCompareB"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══ -->
+<footer>
+  <p>Pesquisa: <strong>IPHAN</strong> &amp; <strong>Observatório da Economia Criativa — OBEC Bahia</strong> (UFRB / UFBA)</p>
+  <p>Coordenação: Daniele Pereira Canedo &amp; Ernani Coelho Neto &middot; Março 2026</p>
+  <p class="footer-small">Dashboard gerado a partir dos dados do Relatório da 2ª Etapa &mdash; Seção 1: Panorama Geral dos Resultados.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+</body>
+</html>
